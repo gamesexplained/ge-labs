@@ -12,6 +12,13 @@ node sid-video/sid-video.js https://gamesexplained.com/c64/wizball/ --list
 node sid-video/sid-video.js https://gamesexplained.com/c64/wizball/ --tune 3
 ```
 
+## gemini-helper
+
+Contributor setup guide and reusable Gemini skill for running Games Explained workflows
+in a cloud VM and delivering verified commits via a Google Drive → GitHub Actions
+`git bundle` bridge. See [gemini-helper/README.md](gemini-helper/README.md) and
+[gemini-helper/SKILL.md](gemini-helper/SKILL.md).
+
 ## ge-run
 
 Claim/release game runs so two agents never work the same game at once.
