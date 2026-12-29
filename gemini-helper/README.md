@@ -131,16 +131,16 @@ Upload `<stem>.bundle` to `inbox/` (processed oldest-first by `createdTime`), op
 - **Optional sidecar `<stem>.json`:** Any subset of `branch`, `title`, and `body`:
   ```json
   {
-    "branch": "game/spectrum/nodes-of-yesod",
-    "title": "Add Nodes of Yesod (ZX Spectrum)",
+    "branch": "game/<system>/<slug>",
+    "title": "Add <Game Title> (<System>)",
     "body": "Summary of analysis, assets, and verification checks."
   }
   ```
 - **Branch derivation (when `branch` is omitted from sidecar):**
   1. One trailing suffix matching `__(?:fix-[a-z0-9-]+|\d{8}[T-]?\d{4,6}Z?|\d{10,14})$` (case-insensitive) is stripped.
   2. Remaining `__` sequences are converted to `/`.
-  - Example: `game__spectrum__nodes-of-yesod.bundle` → `game/spectrum/nodes-of-yesod`
-  - Example: `game__spectrum__nodes-of-yesod__fix-1.bundle` → `game/spectrum/nodes-of-yesod`
+  - Example: `game__<system>__<slug>.bundle` → `game/<system>/<slug>`
+  - Example: `game__<system>__<slug>__fix-1.bundle` → `game/<system>/<slug>`
 - **Branch allowlist & safety:** Target branches must match `^(game|kit|site)/[a-z0-9._/-]+$` and may never target `main`/`master` or contain `..`, `//`, or a trailing `/`.
 - **Push behavior:** Strictly fast-forward (never `--force`). If an open PR already exists for the target branch, it is reused; otherwise a new PR against `main` is opened. Processed files move to `processed/` on success or `failed/` on error.
 
@@ -152,6 +152,5 @@ Upload `<stem>.bundle` to `inbox/` (processed oldest-first by `createdTime`), op
 
 ## Game binary rules
 
-- **Never commit game binaries** (`.z80`, `.sna`, `.tzx`, `.tap`, etc.) to git. Fetch or place them only inside `work/` (or another gitignored scratch directory) in the cloud VM.
-- **ZX Spectrum format preference:** Prefer `.tzx` or `.tap` tape images over `.z80`/`.sna` snapshots so the loader can be rendered accurately.
-- Public reference collection for ZX Spectrum TOSEC images: <https://archive.org/download/ZXSpectrumTOSECSetV20171101LadyEklipse/Games/>.
+- **Never commit ROMs, disk images, tape images, snapshots, or other game binaries** to git. Keep them only inside `work/` (or another gitignored scratch directory) in the cloud VM.
+- Defer to the main repository's `AGENTS.md` and system kit docs for platform-specific format rules and sourcing guidelines.

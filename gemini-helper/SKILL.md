@@ -13,9 +13,9 @@ Follow these steps when executing a Games Explained (`gamesexplained/gamesexplai
 - Record the confirmed stable API model ID in `game.json` rather than `unknown`.
 
 ## 2. Stage game binaries outside git
-- **Never commit game binaries** (`.z80`, `.sna`, `.tzx`, `.tap`, etc.) or other copyrighted ROM/image files.
+- **Never commit ROMs, disk/tape images, snapshots, or other game binaries** or copyrighted image files.
 - Place or fetch binaries only inside `work/` (gitignored scratch storage) inside the cloud VM.
-- On ZX Spectrum, prefer `.tzx`/`.tap` tape images over `.z80`/`.sna` snapshots so the loader can be rendered.
+- Follow the main repository's `AGENTS.md` and system kit docs for platform-specific format rules.
 
 ## 3. Work, verify, and commit locally
 - Make changes on a branch matching `^(game|kit|site)/[a-z0-9._/-]+$` (never `main`/`master`).
@@ -33,7 +33,7 @@ Follow these steps when executing a Games Explained (`gamesexplained/gamesexplai
   git bundle create <stem>__fix-1.bundle HEAD~1..HEAD
   git bundle verify <stem>__fix-1.bundle
   ```
-- Name `<stem>` using `__` in place of `/` (e.g., `game__spectrum__nodes-of-yesod.bundle` → `game/spectrum/nodes-of-yesod`). Optional trailing `__fix-<label>` or timestamp is stripped automatically.
+- Name `<stem>` using `__` in place of `/` (e.g., `game__<system>__<slug>.bundle` → `game/<system>/<slug>`). Optional trailing `__fix-<label>` or timestamp is stripped automatically.
 - Optionally pair with `<stem>.json` containing any subset of `branch`, `title`, and `body`.
 
 ## 5. Deliver via Google Drive `inbox/`
