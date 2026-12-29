@@ -43,6 +43,8 @@ Copy the folder ID from each subfolder's URL (`https://drive.google.com/drive/fo
 
 ### 2. Create a GCP service account
 
+> **Tip:** You can have an agent (for example, Gemini in Chrome) walk through these console steps for you—just download the JSON key and paste it into GitHub Secrets yourself so credentials stay out of chat.
+
 1. In Google Cloud Console, enable the **Google Drive API** on a project.
 2. Create a service account (no project-level IAM roles are required).
 3. Create and download a **JSON key** for that service account.
