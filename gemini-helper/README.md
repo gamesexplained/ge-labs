@@ -35,18 +35,18 @@ Copy the folder ID from each subfolder's URL (`https://drive.google.com/drive/fo
 
 ### 2. Create a GCP service account
 
-> **Tip:** You can have an agent (for example, Gemini in Chrome) walk through these console steps for you—just download the JSON key and paste it into GitHub Secrets yourself so credentials stay out of chat.
+> **Tip:** You can have an agent (for example, Gemini in Chrome) walk through these console steps for you—just download the service account JSON file (containing the whole object, not just the `private_key` field) and paste its entire contents into GitHub Secrets yourself so credentials stay out of chat.
 
 1. In Google Cloud Console, enable the **Google Drive API** on a project.
 2. Create a service account (no project-level IAM roles are required).
-3. Create and download a **JSON key** for that service account.
+3. Under **Keys**, create and download a **JSON** credentials file (containing the whole service account object).
 4. Share the parent `ge-bundles/` Drive folder with the service account's `client_email` as **Editor** (permissions inherit to `inbox/`, `processed/`, and `failed/`).
 
 ### 3. Add the GitHub repository secrets
 
 In your target repository (**Settings → Secrets and variables → Actions**), add:
 
-- **`GDRIVE_BUNDLE_SA_JSON`** — paste the entire JSON file containing the whole object.
+- **`GDRIVE_BUNDLE_SA_JSON`** — paste the entire JSON file containing the whole service account object (not just the `private_key` field).
 - **`BUNDLE_INGEST_TOKEN`** — create a repo-scoped fine-grained Personal Access Token (e.g., named `bundle-ingest`) with **Contents: Read and write** and **Pull requests: Read and write** (leave **Workflows** off).
   - *Why:* Pushes made with the default `GITHUB_TOKEN` do not trigger downstream `pull_request` CI workflows, and `gh pr create` fails unless "Allow GitHub Actions to create and approve pull requests" is enabled.
 
