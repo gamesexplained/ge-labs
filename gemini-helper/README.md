@@ -50,15 +50,19 @@ Copy the folder ID from each subfolder's URL (`https://drive.google.com/drive/fo
 3. Create and download a **JSON key** for that service account.
 4. Share the parent `ge-bundles/` Drive folder with the service account's `client_email` as **Editor** (permissions inherit to `inbox/`, `processed/`, and `failed/`).
 
-### 3. Add the GitHub repository secret
+### 3. Add the GitHub repository secrets
 
-In your target repository (**Settings → Secrets and variables → Actions**):
+In your target repository (**Settings → Secrets and variables → Actions**), add:
 
-- **Repository secret:** `GDRIVE_BUNDLE_SA_JSON` — paste the entire JSON file containing the whole object.
+- **`GDRIVE_BUNDLE_SA_JSON`** — paste the entire JSON file containing the whole object.
+- **`BUNDLE_INGEST_TOKEN`** — create a repo-scoped fine-grained Personal Access Token (e.g., named `bundle-ingest`) with **Contents: Read and write** and **Pull requests: Read and write** (leave **Workflows** off).
+  - *Why:* Pushes made with the default `GITHUB_TOKEN` do not trigger downstream `pull_request` CI workflows, and `gh pr create` fails unless "Allow GitHub Actions to create and approve pull requests" is enabled.
 
 ### 4. Add the ingestion workflow
 
-Add `.github/workflows/ingest-bundle.yml` alongside `kit/scripts/ingest_bundle.py` (from [PR #1435](https://github.com/gamesexplained/gamesexplained/pull/1435)), replacing the three placeholder folder IDs below with your Drive subfolder IDs from step 1:
+Add `.github/workflows/ingest-bundle.yml` alongside `kit/scripts/ingest_bundle.py` (from [PR #1435](https://github.com/gamesexplained/gamesexplained/pull/1435)), replacing the three placeholder folder IDs below with your Drive subfolder IDs from step 1.
+
+> **Note:** Workflow edits under `.github/workflows/` must be committed directly (for example, via the GitHub web UI or a local push), not via a `GITHUB_TOKEN`-pushed bundle.
 
 ```yaml
 name: ingest-bundle
@@ -95,6 +99,7 @@ jobs:
         if: steps.check_secret.outputs.configured == 'true'
         with:
           fetch-depth: 0
+          token: ${{ secrets.BUNDLE_INGEST_TOKEN || github.token }}
 
       - uses: actions/setup-python@v5
         if: steps.check_secret.outputs.configured == 'true'
@@ -108,7 +113,7 @@ jobs:
       - name: Ingest git bundles from Google Drive
         if: steps.check_secret.outputs.configured == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.BUNDLE_INGEST_TOKEN || github.token }}
           GDRIVE_BUNDLE_SA_JSON: ${{ secrets.GDRIVE_BUNDLE_SA_JSON }}
           GDRIVE_INBOX_FOLDER_ID: '<GDRIVE_INBOX_FOLDER_ID>'
           GDRIVE_PROCESSED_FOLDER_ID: '<GDRIVE_PROCESSED_FOLDER_ID>'
@@ -144,6 +149,11 @@ Upload `<stem>.bundle` to `inbox/` (processed oldest-first by `createdTime`), op
 
 ## Iterative PR workflow
 
+- **`HEAD` ref requirement:** Always bundle using `HEAD` (e.g., `git bundle create <file>.bundle main..HEAD` or `HEAD~1..HEAD`). Do **not** pass a bare branch ref without `HEAD`, because `ingest_bundle.py` fetches `HEAD`. Verify the bundle header contains `HEAD` before uploading:
+  ```sh
+  git bundle verify <file>.bundle
+  git bundle list-heads <file>.bundle
+  ```
 - **Fixes in the same chat / VM:** Export an incremental bundle (`git bundle create <stem>__fix-1.bundle HEAD~1..HEAD`) and upload it to `inbox/`. Because the ingestion workflow pushes fast-forward only, the new commit must build on the current remote branch tip.
 - **Tiny text-only edits:** Direct GitHub MCP edits are fine for small single-file typo or doc tweaks.
 - **Continuing in a fresh chat:** Pull or fetch the current remote branch tip first (or re-export from the updated base) before creating the next commit and bundle.

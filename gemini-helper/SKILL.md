@@ -23,15 +23,18 @@ Follow these steps when executing a Games Explained (`gamesexplained/gamesexplai
 - Confirm `git status` is clean and no binaries or secrets are staged before creating the bundle.
 
 ## 4. Export a verified `git bundle`
+- **Important:** Always include `HEAD` in the bundle range (do **not** pass a bare branch ref without `HEAD`, since `ingest_bundle.py` fetches `HEAD`). Check the header with `git bundle list-heads` to confirm `HEAD` is present.
 - **New branch / first push:**
   ```sh
   git bundle create <stem>.bundle main..HEAD
   git bundle verify <stem>.bundle
+  git bundle list-heads <stem>.bundle
   ```
 - **Follow-up fix in the same chat (fast-forward only):**
   ```sh
   git bundle create <stem>__fix-1.bundle HEAD~1..HEAD
   git bundle verify <stem>__fix-1.bundle
+  git bundle list-heads <stem>__fix-1.bundle
   ```
 - Name `<stem>` using `__` in place of `/` (e.g., `game__<system>__<slug>.bundle` → `game/<system>/<slug>`). Optional trailing `__fix-<label>` or timestamp is stripped automatically.
 - Optionally pair with `<stem>.json` containing any subset of `branch`, `title`, and `body`.
