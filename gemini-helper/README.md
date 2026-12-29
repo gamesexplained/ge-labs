@@ -54,7 +54,7 @@ Copy the folder ID from each subfolder's URL (`https://drive.google.com/drive/fo
 
 In your target repository (**Settings → Secrets and variables → Actions**):
 
-- **Repository secret:** `GDRIVE_BUNDLE_SA_JSON` — paste the full JSON key text.
+- **Repository secret:** `GDRIVE_BUNDLE_SA_JSON` — paste the entire JSON file containing the whole object.
 - **Repository variables** (recommended so you don't hardcode IDs in YAML):
   - `GDRIVE_INBOX_FOLDER_ID` = `<GDRIVE_INBOX_FOLDER_ID>`
   - `GDRIVE_PROCESSED_FOLDER_ID` = `<GDRIVE_PROCESSED_FOLDER_ID>`
