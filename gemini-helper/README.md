@@ -16,14 +16,6 @@ For large, multi-file, or binary-adjacent GE runs, delivering commits as a singl
 
 Keep GitHub MCP for reading PRs/issues, opening PRs, and tiny text-only edits.
 
-## Model pinning
-
-Reproducible GE runs require recording the exact model ID in `game.json` rather than `unknown`.
-
-- Start each GE run in a **fresh chat** with the target model selected in the picker (for example, Gemini Neon → `gemini-4-neon`).
-- Do **not** launch a run from a DM thread or context where the model cannot be pinned.
-- Because Gemini sessions do not expose the active model ID in the system prompt, **ask the contributor to confirm the selected model** at the start of the run if it was not already stated—never guess.
-
 ## One-time setup (Google Drive → GitHub Actions)
 
 Reference implementation: [gamesexplained/gamesexplained#1435](https://github.com/gamesexplained/gamesexplained/pull/1435) (`kit/scripts/ingest_bundle.py` and `.github/workflows/ingest-bundle.yml`).
