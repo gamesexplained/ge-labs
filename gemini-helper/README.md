@@ -50,19 +50,15 @@ Copy the folder ID from each subfolder's URL (`https://drive.google.com/drive/fo
 3. Create and download a **JSON key** for that service account.
 4. Share the parent `ge-bundles/` Drive folder with the service account's `client_email` as **Editor** (permissions inherit to `inbox/`, `processed/`, and `failed/`).
 
-### 3. Configure GitHub secrets and variables
+### 3. Add the GitHub repository secret
 
 In your target repository (**Settings → Secrets and variables → Actions**):
 
 - **Repository secret:** `GDRIVE_BUNDLE_SA_JSON` — paste the entire JSON file containing the whole object.
-- **Repository variables** (recommended so you don't hardcode IDs in YAML):
-  - `GDRIVE_INBOX_FOLDER_ID` = `<GDRIVE_INBOX_FOLDER_ID>`
-  - `GDRIVE_PROCESSED_FOLDER_ID` = `<GDRIVE_PROCESSED_FOLDER_ID>`
-  - `GDRIVE_FAILED_FOLDER_ID` = `<GDRIVE_FAILED_FOLDER_ID>`
 
 ### 4. Add the ingestion workflow
 
-Add `.github/workflows/ingest-bundle.yml` alongside `kit/scripts/ingest_bundle.py` (from [PR #1435](https://github.com/gamesexplained/gamesexplained/pull/1435)):
+Add `.github/workflows/ingest-bundle.yml` alongside `kit/scripts/ingest_bundle.py` (from [PR #1435](https://github.com/gamesexplained/gamesexplained/pull/1435)), replacing the three placeholder folder IDs below with your Drive subfolder IDs from step 1:
 
 ```yaml
 name: ingest-bundle
@@ -114,9 +110,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GDRIVE_BUNDLE_SA_JSON: ${{ secrets.GDRIVE_BUNDLE_SA_JSON }}
-          GDRIVE_INBOX_FOLDER_ID: ${{ vars.GDRIVE_INBOX_FOLDER_ID || '<GDRIVE_INBOX_FOLDER_ID>' }}
-          GDRIVE_PROCESSED_FOLDER_ID: ${{ vars.GDRIVE_PROCESSED_FOLDER_ID || '<GDRIVE_PROCESSED_FOLDER_ID>' }}
-          GDRIVE_FAILED_FOLDER_ID: ${{ vars.GDRIVE_FAILED_FOLDER_ID || '<GDRIVE_FAILED_FOLDER_ID>' }}
+          GDRIVE_INBOX_FOLDER_ID: '<GDRIVE_INBOX_FOLDER_ID>'
+          GDRIVE_PROCESSED_FOLDER_ID: '<GDRIVE_PROCESSED_FOLDER_ID>'
+          GDRIVE_FAILED_FOLDER_ID: '<GDRIVE_FAILED_FOLDER_ID>'
           BASE_BRANCH: main
         run: python3 kit/scripts/ingest_bundle.py
 ```
